@@ -36,8 +36,14 @@
           <field name="model">res.partner</field>
           <field name="inherit_id" ref="base.view_partner_tree"/>
           <field name="arch" type="xml">
+              <xpath expr="//list" position="attributes">
+                  <attribute name="decoration-info">
+                      nivel_fidelidad in ('Premium','Gold')
+                  </attribute>
+              </xpath>
               <xpath expr="//list/field[@name='complete_name']" position="after">
                   <field name="signo_chino" string="Signo del horóscopo chino"/>
+                  <field name="nivel_fidelidad" string="Nivel de Fidelidad"/>
               </xpath>
           </field>
       </record>
@@ -50,6 +56,9 @@
           <field name="inherit_id" ref="base.res_partner_kanban_view"/>
           <field name="arch" type="xml">
               <xpath expr="//div[@class='mb-1']" position="after">
+                  <div><strong>Codigo de Socio:</strong></div>
+                  <field name="codigo_socio"/>
+                  <div><strong>Signo Zodiacal:</strong></div>
                   <field name="signo_chino"/>
               </xpath>
           </field>

@@ -1,4 +1,4 @@
-name: Odoo_Modulo_Horoscopo
+name: odoo_modulo_horoscopo
 
 services:
   odoo:

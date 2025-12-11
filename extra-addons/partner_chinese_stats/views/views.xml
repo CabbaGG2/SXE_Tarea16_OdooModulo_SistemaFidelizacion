@@ -1,21 +1,31 @@
 <odoo>
   <data>
     <!-- explicit list view definition -->
+    <!--Codigo de el formulario dentro de los contactos -->
 
-    <record model="ir.ui.view" id="partner_chinese_stats.form">
+    <record model="ir.ui.view" id="partner_chinese_stats_form">
       <field name="name">partner_chinese_stats form</field>
       <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
       <field name="arch" type="xml">
         <xpath expr="//notebook" position="inside">
-                <page string="Signo Chino">
-                    <group>
-                        <field name="f_nac" string="Fecha de nacimiento"/>
-                        <field name="edad" string="Edad"/>
-                        <field name="signo_chino" string="Signo del horoscopo chino"/>
-                    </group>
-                </page>
-          </xpath>
+            <page string="Signo Chino">
+                <group>
+                    <field name="f_nac" string="Fecha de nacimiento"/>
+                    <field name="edad" string="Edad"/>
+                    <field name="signo_chino" string="Signo del horoscopo chino"/>
+                </group>
+            </page>
+
+            <page string="Membresia">
+                <group>
+                    <field name="codigo_socio" string="Código de Socio"/>
+                    <field name="nivel_fidelidad" string="Nivel de Fidelidad"/>
+                </group>
+            </page>
+
+        </xpath>
+
       </field>
     </record>
 
@@ -39,7 +49,7 @@
           <field name="model">res.partner</field>
           <field name="inherit_id" ref="base.res_partner_kanban_view"/>
           <field name="arch" type="xml">
-              <xpath expr="//div[@class='mb-1']/field[@name='display_name']" position="after">
+              <xpath expr="//div[@class='mb-1']" position="after">
                   <field name="signo_chino"/>
               </xpath>
           </field>
